@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: servicoauditor
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/servicoauditor
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  cloud:
+    aws:
+      credentials:
+        access-key: ${AWS_ACCESS_KEY_ID}
+        secret-key: ${AWS_SECRET_ACCESS_KEY}
+
+      region:
+        static: us-east-1
+
+queue:
+  dlq-name: T02N_LUIZ_HENRIQUE_FLORIANO_QUEROBIN-DLQ.fifo

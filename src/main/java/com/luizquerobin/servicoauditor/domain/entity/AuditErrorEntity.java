@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
@@ -25,7 +26,7 @@ public class AuditErrorEntity {
     @Column(columnDefinition = "TEXT")
     private String payload;
 
-    private Instant timestamp;
+    private String timestamp;
 
     @Enumerated(EnumType.STRING)
     private AuditStatus status;

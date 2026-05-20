@@ -1,5 +1,6 @@
 package com.luizquerobin.servicoauditor.consumer;
 
+import com.luizquerobin.servicoauditor.domain.dto.OrderEventDTO;
 import com.luizquerobin.servicoauditor.service.AuditService;
 import io.awspring.cloud.sqs.annotation.SqsListener;
 import org.springframework.stereotype.Component;
@@ -14,11 +15,11 @@ public class DlqConsumer {
     }
 
     @SqsListener("${queue.dlq-name}")
-    public void consume(String payload) {
+    public void consume(OrderEventDTO dto) {
 
         System.out.println("Mensagem recebida da DLQ");
 
-        auditService.process(payload);
+        auditService.process(dto);
 
         System.out.println("Mensagem salva no banco.");
     }
